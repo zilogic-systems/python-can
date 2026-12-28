@@ -2,8 +2,6 @@
 Interfaces contain low level implementations that interact with CAN hardware.
 """
 
-from typing import Dict, Tuple
-
 from can._entry_points import read_entry_points
 
 __all__ = [
@@ -32,10 +30,11 @@ __all__ = [
     "usb2can",
     "vector",
     "virtual",
+    "zscanfd",
 ]
 
 # interface_name => (module, classname)
-BACKENDS: Dict[str, Tuple[str, str]] = {
+BACKENDS: dict[str, tuple[str, str]] = {
     "kvaser": ("can.interfaces.kvaser", "KvaserBus"),
     "socketcan": ("can.interfaces.socketcan", "SocketcanBus"),
     "serial": ("can.interfaces.serial.serial_can", "SerialBus"),
@@ -59,6 +58,7 @@ BACKENDS: Dict[str, Tuple[str, str]] = {
     "neousys": ("can.interfaces.neousys", "NeousysBus"),
     "etas": ("can.interfaces.etas", "EtasBus"),
     "socketcand": ("can.interfaces.socketcand", "SocketCanDaemonBus"),
+    "zscanfd": ("can.interfaces.zscanfd", "ZSCanFdBus"),
 }
 
 
